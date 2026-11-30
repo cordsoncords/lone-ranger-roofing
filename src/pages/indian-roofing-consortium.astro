@@ -33,33 +33,42 @@ const expectations = [
 >
 
   <!-- ===================== HERO ===================== -->
-  <section class="relative min-h-[65vh] flex items-center bg-brand-900 overflow-hidden -mt-28">
-    <div class="absolute inset-0">
-      <img
-        src="/sandeep-hero.webp"
-        alt="Sandeep Nama, Partner at Lone Ranger Roofing"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="w-full h-full object-cover object-[75%_center]"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-brand-900 via-brand-900/85 to-brand-900/30"></div>
-    </div>
+  <section class="relative bg-brand-900 overflow-hidden -mt-28">
+    <div class="relative z-10 container mx-auto px-4 pt-40 pb-20 lg:pb-24">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-6xl mx-auto">
 
-    <div class="relative z-10 container mx-auto px-4 pt-20 pb-28">
-      <div class="max-w-2xl">
-        <p class="text-gold-400 font-bold text-sm uppercase tracking-widest mb-4">A Lone Ranger Roofing Initiative</p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
-          Indian Roofing Consortium
-        </h1>
-        <p class="text-xl text-gray-200 leading-relaxed mb-8">
-          Roofing for Indian homeowners, investors, and business owners, built on relationships and personal accountability.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/contact" class="bg-accent-600 hover:bg-accent-700 text-white font-black px-8 py-4 rounded-lg text-sm uppercase tracking-wide transition-colors text-center shadow-lg">
-            Talk With Our Team
-          </a>
+        <!-- Left: text -->
+        <div>
+          <p class="text-gold-400 font-bold text-sm uppercase tracking-widest mb-4">A Lone Ranger Roofing Initiative</p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+            Indian Roofing Consortium
+          </h1>
+          <p class="text-xl text-gray-200 leading-relaxed mb-4">
+            Roofing for Indian homeowners, investors, and business owners, built on relationships and personal accountability.
+          </p>
+          <p class="text-gold-400 font-bold text-base mb-8">
+            Proud Member of the Telugu Cultural Association
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="/contact" class="bg-accent-600 hover:bg-accent-700 text-white font-black px-8 py-4 rounded-lg text-sm uppercase tracking-wide transition-colors text-center shadow-lg">
+              Talk With Our Team
+            </a>
+          </div>
         </div>
+
+        <!-- Right: portrait (natural ratio, no crop) -->
+        <div class="flex justify-center lg:justify-end">
+          <img
+            src="/sandeep-hero.webp"
+            alt="Sandeep Nama with Lone Ranger Roofing founder Julio Rojas"
+            width="1182" height="1388"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="block w-full max-w-sm lg:max-w-md h-auto rounded-2xl shadow-2xl"
+          />
+        </div>
+
       </div>
     </div>
   </section>
@@ -83,13 +92,14 @@ const expectations = [
 
         <!-- Photo side -->
         <div class="relative">
-          <div class="rounded-2xl overflow-hidden shadow-xl bg-brand-900 aspect-[4/5] max-w-md mx-auto lg:mx-0">
+          <div class="rounded-2xl overflow-hidden shadow-xl max-w-md mx-auto lg:mx-0">
             <img
               src="/sandeep-bio.webp"
-              alt="Sandeep Nama, Partner at Lone Ranger Roofing"
+              alt="Sandeep Nama with his family"
+              width="1365" height="2048"
               loading="lazy"
               decoding="async"
-              class="w-full h-full object-cover object-top"
+              class="block w-full h-auto"
             />
           </div>
           <div class="absolute -top-4 -left-4 w-20 h-20 bg-gold-400/20 rounded-2xl -z-10"></div>
@@ -123,8 +133,20 @@ const expectations = [
     </div>
   </section>
 
-  <!-- ===================== WHAT YOU CAN EXPECT ===================== -->
+  <!-- ===================== PART OF THE COMMUNITY ===================== -->
   <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 max-w-3xl text-center">
+      <h2 class="text-3xl sm:text-4xl font-black text-brand-900 leading-tight mb-6">
+        Part of the Community
+      </h2>
+      <p class="text-gray-600 text-lg leading-relaxed">
+        Lone Ranger Roofing is a proud member of the Telugu Cultural Association. We value the relationships that hold this community together, and we work to earn our place in it one roof at a time.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== WHAT YOU CAN EXPECT ===================== -->
+  <section class="py-20 bg-gray-50">
     <div class="container mx-auto px-4 max-w-6xl">
       <div class="text-center mb-14">
         <h2 class="text-3xl sm:text-4xl font-black text-brand-900">What You Can Expect</h2>

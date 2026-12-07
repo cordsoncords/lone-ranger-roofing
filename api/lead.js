@@ -59,6 +59,10 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
+  // Optional 10DLC opt-in: always forward an explicit true/false. Browsers omit
+  // unchecked boxes and send "on" for checked ones on a native form post.
+  const smsConsent = [true, 'true', 'on'].includes(fields.sms_consent);
+
   try {
     const formspreeRes = await fetch(FORMSPREE_URL, {
       method: 'POST',
@@ -66,7 +70,7 @@ export default async function handler(req, res) {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify(fields),
+      body: JSON.stringify({ ...fields, sms_consent: smsConsent }),
     });
 
     const contentType = formspreeRes.headers.get('content-type') || '';

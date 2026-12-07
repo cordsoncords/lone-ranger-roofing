@@ -38,7 +38,7 @@ export const MultiStepForm: React.FC = () => {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, sms_consent: smsConsent }),
       });
 
       if (response.ok) {
@@ -283,20 +283,22 @@ export const MultiStepForm: React.FC = () => {
               onChange={(e) => updateField('address', e.target.value)}
             />
 
-            {/* SMS opt-in consent (required for 10DLC) */}
-            <div className="flex items-start gap-3 mt-2">
+            {/* SMS opt-in consent (optional, unchecked by default — 10DLC) */}
+            <div className="flex items-start gap-3">
               <input
                 type="checkbox"
                 id="sms-consent-multistep"
+                name="sms_consent"
                 checked={smsConsent}
                 onChange={e => setSmsConsent(e.target.checked)}
-                required
                 className="mt-0.5 h-4 w-4 flex-shrink-0 cursor-pointer accent-red-600"
               />
-              <label htmlFor="sms-consent-multistep" className="text-[10px] text-gray-400 leading-snug cursor-pointer">
-                I agree to receive text messages from Lone Ranger Roofing about my estimate and project needs. Messaging frequency varies. Message and data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.{' '}
-                <a href="/terms" className="underline hover:text-gray-600">Terms &amp; Conditions</a> | <a href="/privacy-policy" className="underline hover:text-gray-600">Privacy Policy</a>
-              </label>
+              <div className="min-w-0 text-[10px] text-gray-500 leading-snug">
+                <label htmlFor="sms-consent-multistep" className="cursor-pointer">
+                  I consent to receive customer care text messages from Lone Ranger Roofing LLC. Reply STOP to opt-out; Reply HELP for support; Message and data rates apply; Messaging frequency may vary. Visit <a href="https://www.lonerangerroofing.com/privacy-policy" target="_blank" rel="noopener" className="underline break-all hover:text-gray-700">https://www.lonerangerroofing.com/privacy-policy</a> for privacy policy and <a href="https://www.lonerangerroofing.com/terms" target="_blank" rel="noopener" className="underline break-all hover:text-gray-700">https://www.lonerangerroofing.com/terms</a> for Terms of Service.
+                </label>
+                <p className="mt-1">Consent is not a condition of purchase.</p>
+              </div>
             </div>
 
             <Button
@@ -304,7 +306,6 @@ export const MultiStepForm: React.FC = () => {
               fullWidth
               variant="primary"
               isLoading={isSubmitting}
-              disabled={!smsConsent}
               className="mt-2 text-lg py-4 uppercase tracking-wide"
             >
               Get My Free Quote

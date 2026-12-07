@@ -186,18 +186,20 @@ const labelClass = "block text-xs font-bold uppercase tracking-wider text-gray-5
                 ></textarea>
               </div>
 
-              <!-- SMS opt-in consent (required for 10DLC) -->
+              <!-- SMS opt-in consent (optional, unchecked by default — 10DLC) -->
               <div class="flex items-start gap-3">
                 <input
                   type="checkbox"
                   id="sms-consent-contact"
                   name="sms_consent"
-                  required
                   class="mt-0.5 h-4 w-4 flex-shrink-0 cursor-pointer accent-accent-600"
                 />
-                <label for="sms-consent-contact" class="text-[10px] text-gray-500 leading-snug cursor-pointer">
-                  I agree to receive text messages from Lone Ranger Roofing about my estimate and project needs. Messaging frequency varies. Message and data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase. <a href="/terms" class="underline hover:text-gray-700">Terms &amp; Conditions</a> | <a href="/privacy-policy" class="underline hover:text-gray-700">Privacy Policy</a>
-                </label>
+                <div class="min-w-0 text-[10px] text-gray-500 leading-snug">
+                  <label for="sms-consent-contact" class="cursor-pointer">
+                    I consent to receive customer care text messages from Lone Ranger Roofing LLC. Reply STOP to opt-out; Reply HELP for support; Message and data rates apply; Messaging frequency may vary. Visit <a href="https://www.lonerangerroofing.com/privacy-policy" target="_blank" rel="noopener" class="underline break-all hover:text-gray-700">https://www.lonerangerroofing.com/privacy-policy</a> for privacy policy and <a href="https://www.lonerangerroofing.com/terms" target="_blank" rel="noopener" class="underline break-all hover:text-gray-700">https://www.lonerangerroofing.com/terms</a> for Terms of Service.
+                  </label>
+                  <p class="mt-1">Consent is not a condition of purchase.</p>
+                </div>
               </div>
 
               <!-- Submit -->
@@ -246,7 +248,11 @@ const labelClass = "block text-xs font-bold uppercase tracking-wider text-gray-5
         return;
       }
 
-      const payload = Object.fromEntries(new FormData(form).entries());
+      const consentBox = form.querySelector('[name="sms_consent"]') as HTMLInputElement | null;
+      const payload = {
+        ...Object.fromEntries(new FormData(form).entries()),
+        sms_consent: consentBox?.checked ?? false,
+      };
 
       if (submitBtn) {
         submitBtn.disabled = true;

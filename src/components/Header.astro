@@ -38,6 +38,7 @@ const areas = [
 ];
 
 const resources = [
+  { label: 'Gallery',                   href: '/gallery' },
   { label: 'Roof-A-Vet',                href: '/roof-a-vet' },
   { label: 'Blog',                      href: '/blog' },
   { label: 'Indian Roofing Consortium', href: '/indian-roofing-consortium' },
@@ -101,9 +102,6 @@ const resourcesActive = resources.some(r => currentPath.startsWith(r.href));
           </div>
         </div>
 
-        <a href="/gallery" class={`nav-top-link px-2 py-2 rounded-md transition-colors ${currentPath.startsWith('/gallery') ? 'text-brand-600' : ''}`}>
-          Gallery
-        </a>
         <!-- Service Areas dropdown -->
         <div class="relative nav-dropdown group">
           <button class={`nav-top-link flex items-center gap-1 px-2 py-2 rounded-md transition-colors ${currentPath.startsWith('/service-areas') ? 'text-brand-600' : ''}`}>
@@ -205,8 +203,6 @@ const resourcesActive = resources.some(r => currentPath.startsWith(r.href));
           ))}
         </div>
       </div>
-
-      <a href="/gallery" class="block px-4 py-2.5 rounded-md hover:bg-brand-50 hover:text-brand-700">Gallery</a>
 
       <div>
         <button class="mobile-accordion-btn flex w-full items-center justify-between px-4 py-2.5 rounded-md hover:bg-brand-50 hover:text-brand-700">

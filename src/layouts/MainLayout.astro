@@ -21,12 +21,15 @@ const {
   preloadImage,
 } = Astro.props;
 
+const ogImageUrl = new URL(ogImage, Astro.site).href;
+
 const schemaOrg = {
   "@context": "https://schema.org",
   "@type": "RoofingContractor",
+  "@id": "https://www.lonerangerroofing.com/#business",
   "name": "Lone Ranger Roofing",
-  "image": "https://lonerangerroofing.com/logo.webp",
-  "url": "https://lonerangerroofing.com",
+  "image": "https://www.lonerangerroofing.com/logo.webp",
+  "url": "https://www.lonerangerroofing.com",
   "telephone": "+12543001413",
   "address": {
     "@type": "PostalAddress",
@@ -60,7 +63,7 @@ const schemaOrg = {
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5",
-    "reviewCount": "170"
+    "reviewCount": "210"
   },
   "sameAs": [
     "https://www.facebook.com/lonerangerroofing",
@@ -86,14 +89,14 @@ const schemaOrg = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/webp" href="/logo.webp" />

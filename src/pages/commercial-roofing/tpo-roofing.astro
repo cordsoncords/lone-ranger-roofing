@@ -41,6 +41,16 @@ const faqs = [
   },
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
+
 const tpoAdvantages = [
   {
     title: 'Heat-Welded Seams',
@@ -162,10 +172,14 @@ const serviceAreas = {
 ---
 
 <MainLayout
-  title="TPO Roofing Installation in Temple, Killeen & Central Texas | Lone Ranger Roofing"
+  title="Commercial TPO Roofing in Central Texas & DFW | Lone Ranger Roofing"
   description="GAF TPO roofing for commercial properties in Temple, Killeen, and Central Texas. Mechanically attached and fully adhered systems with 15 and 20 year NDL letters. Free estimate."
   darkHero={true}
 >
+
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
 
   <!-- ===================== HERO ===================== -->
   <section class="relative min-h-[65vh] flex items-center bg-brand-900 overflow-hidden -mt-28">

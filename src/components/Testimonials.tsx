@@ -107,7 +107,7 @@ export const Testimonials: React.FC = () => {
               <div className="flex gap-0.5">
                 {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-gold-500 text-gold-500" />)}
               </div>
-              <p className="text-[10px] text-gray-800 font-bold leading-none mt-0.5">170+ 5-Star Reviews</p>
+              <p className="text-[10px] text-gray-800 font-bold leading-none mt-0.5">210+ 5-Star Reviews</p>
             </div>
           </div>
         </div>

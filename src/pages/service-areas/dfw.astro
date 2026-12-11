@@ -45,13 +45,27 @@ const faqs = [
     a: "Yes. Lone Ranger Roofing is insured in Texas with general liability and workers' comp on every DFW job. In a market as large as DFW, there are unfortunately a lot of uninsured contractors operating. Ask for proof of insurance from anyone you hire — we provide it without hesitation.",
   },
 ];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
 ---
 
 <MainLayout
   title={`Roofing in ${region} | Lone Ranger Roofing | (254) 300-1413`}
-  description={`Lone Ranger Roofing serves the DFW Metroplex with residential and commercial roofing, hail damage repair, and free inspections. Veteran-owned, one-day completions. Call (254) 300-1413.`}
+  description={`Roofing in the DFW Metroplex: residential and commercial roofing, hail damage repair, and free inspections. Veteran-owned. Call (254) 300-1413.`}
   darkHero={true}
 >
+
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
 
   <!-- ===================== HERO ===================== -->
   <section class="relative min-h-[65vh] flex items-center bg-brand-900 overflow-hidden -mt-28">

@@ -45,6 +45,15 @@ const faqs = [
   { q: 'Do I still have to pay my deductible if the claim is approved?', a: 'Yes. Texas law requires homeowners to pay their deductible. Be wary of any roofer who offers to waive it or cover it for you.' },
 ];
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lonerangerroofing.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Insurance Claim Reversal", "item": "https://www.lonerangerroofing.com/insurance-claim-reversal" }
+  ]
+};
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -57,13 +66,14 @@ const faqSchema = {
 ---
 
 <MainLayout
-  title="Roof Insurance Claim Denied? Claim Reversal Help | Lone Ranger Roofing"
+  title="Roof Insurance Claim Denied? Get Help | Lone Ranger Roofing"
   description="Roof insurance claim denied in Texas? Learn the insurance claim process, reinspection, and appraisal options, and get a free roof inspection to document your damage."
   darkHero={true}
 >
 
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </Fragment>
 
   <!-- ===================== HERO ===================== -->
@@ -326,7 +336,10 @@ const faqSchema = {
           </div>
         ))}
       </div>
-      <p class="text-gray-500 text-xs leading-relaxed mt-10 text-center">
+      <p class="text-gray-600 text-sm leading-relaxed mt-10 text-center">
+        Need the roof itself taken care of? See our <a href="/residential-roofing/storm-damage-repair" class="font-bold text-accent-600 hover:underline">storm damage repair</a>, <a href="/residential-roofing/roof-inspection" class="font-bold text-accent-600 hover:underline">roof inspection</a>, and <a href="/residential-roofing/roof-replacement" class="font-bold text-accent-600 hover:underline">roof replacement</a> services, or read about <a href="/blog/insurance-claim-myths-for-roof-storm-damage-in-belton" class="font-bold text-accent-600 hover:underline">common insurance claim myths</a>.
+      </p>
+      <p class="text-gray-500 text-xs leading-relaxed mt-6 text-center">
         Lone Ranger Roofing is a roofing contractor, not a public insurance adjuster or law firm. We do not negotiate or adjust insurance claims, interpret policies, or guarantee that any claim will be approved. This page is general information. Check your policy, and contact the Texas Department of Insurance, a licensed public adjuster, or an attorney about your specific claim.
       </p>
     </div>

@@ -47,4 +47,6 @@ Belton homeowners deserve a straight answer about what their policy actually cov
 
 Call us at (254) 300-1413 or reach out through our [Belton roofing services](/service-areas/belton) page to schedule a free inspection.
 
+If your claim has already been denied, see our guide to [getting help after a roof insurance claim denial](/insurance-claim-reversal).
+
 If your roof is in danger, call the Lone Ranger.

@@ -24,6 +24,15 @@ const expectations = [
     body: 'Help with your house, rental portfolio, or business property.',
   },
 ];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lonerangerroofing.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Indian Roofing Consortium", "item": "https://www.lonerangerroofing.com/indian-roofing-consortium" }
+  ]
+};
 ---
 
 <MainLayout
@@ -32,6 +41,10 @@ const expectations = [
   description="Meet Sandeep Nama, Partner at Lone Ranger Roofing, and learn about the Indian Roofing Consortium, our commitment to Indian homeowners and property owners in Texas."
   preloadImage="/sandeep-hero.webp"
 >
+
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
 
   <!-- ===================== HERO ===================== -->
   <section class="relative bg-brand-900 overflow-hidden -mt-28">

@@ -53,4 +53,6 @@ Temple homeowners deserve a claim built on what the roof actually needs protecti
 
 Call us at (254) 300-1413 or reach out here to schedule a free inspection.
 
+Told the damage is only cosmetic and your claim was denied? See [what you can do after a roof insurance claim denial](/insurance-claim-reversal).
+
 If your roof is in danger, call the Lone Ranger.

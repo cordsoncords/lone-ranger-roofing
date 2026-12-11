@@ -59,4 +59,6 @@ San Antonio homeowners deserve a fair shake from their insurance company, and th
 
 Call us at (254) 300-1413 or [reach out here](/contact) to schedule a free inspection.
 
+If an insurer has already denied your claim, see our guide to [what to do after a roof insurance claim denial](/insurance-claim-reversal).
+
 If your roof is in danger, call the Lone Ranger.

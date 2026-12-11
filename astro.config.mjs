@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://lonerangerroofing.com',
+  site: 'https://www.lonerangerroofing.com',
   integrations: [tailwind(), react(), sitemap()],
   output: 'static',
 });

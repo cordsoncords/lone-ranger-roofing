@@ -1,12 +1,13 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import PreFooterCTA from '../../components/PreFooterCTA.astro';
+import NearbyAreasMap from '../../components/NearbyAreasMap.astro';
 
 const city = 'San Antonio';
 const county = 'Bexar County';
 
 const services = [
-  { title: 'Roof Replacement', href: '/residential-roofing/roof-replacement', body: 'Full tear-off and replacement for San Antonio homes. IKO architectural shingles or metal roofing. Most residential roofs done in one day.' },
+  { title: 'Roof Replacement', href: '/residential-roofing/roof-replacement', body: 'Full tear-off and replacement for San Antonio homes. GAF architectural shingles or metal roofing. Most residential roofs done in one day.' },
   { title: 'Roof Repair', href: '/residential-roofing/roof-repair', body: "Leaks, wind-lifted shingles, and failed flashing fixed at the source, before they turn into interior water damage." },
   { title: 'Storm Damage Repair', href: '/residential-roofing/storm-damage-repair', body: 'Hail and wind damage documentation, insurance claim support, and full repair or replacement for San Antonio homeowners.' },
   { title: 'Roof Inspection', href: '/residential-roofing/roof-inspection', body: "Free roof inspections for San Antonio homeowners: before buying, after a hail storm, or any time you want an honest answer about what's up there." },
@@ -109,7 +110,7 @@ const faqSchema = {
       <img src="/sanantonio1.webp" alt={`Roofing contractor in ${city}, TX`} loading="eager" decoding="async" fetchpriority="high" class="w-full h-full object-cover" />
       <div class="absolute inset-0 bg-gradient-to-r from-brand-900 via-brand-900/85 to-brand-900/40"></div>
     </div>
-    <div class="relative z-10 container mx-auto px-4 pt-20 pb-28">
+    <div class="relative z-10 container mx-auto px-4 pt-40 pb-20">
       <div class="max-w-2xl">
         <p class="text-gold-400 font-bold text-sm uppercase tracking-widest mb-4">Service Area — {county}</p>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">Roofing in {city}, TX</h1>
@@ -218,21 +219,7 @@ const faqSchema = {
           ))}
         </div>
       </div>
-      <div class="bg-brand-900 rounded-2xl px-8 py-8 text-center">
-        <svg class="w-6 h-6 text-gold-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-        </svg>
-        <h3 class="font-black text-white text-base mb-2">Also Serving the Areas Around San Antonio</h3>
-        <p class="text-brand-200 text-sm leading-relaxed mb-4 max-w-xl mx-auto">
-          We also serve the areas around San Antonio — {nearbyAreas.join(', ')}. If you're just outside the city, call and we'll confirm coverage.
-        </p>
-        <div class="flex flex-wrap gap-2 justify-center">
-          {nearbyAreas.map(area => (
-            <span class="border border-white/30 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:border-white/60 transition-colors">{area}</span>
-          ))}
-        </div>
-      </div>
+      <NearbyAreasMap city="San Antonio" areas={nearbyAreas} />
     </div>
   </section>
 

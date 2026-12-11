@@ -27,6 +27,18 @@ const faqs = [
     q: 'Does Lone Ranger Roofing handle TPO roofing insurance claims for commercial properties?',
     a: "Yes. Lone Ranger Roofing assists commercial property owners across Temple, Killeen, Belton, Waco, and DFW with storm damage documentation and insurance claims for TPO roofing systems. We inspect the full roof, document the damage thoroughly, and work with your insurance company to ensure the full scope of damage is covered.",
   },
+  {
+    q: 'What brand of TPO does Lone Ranger Roofing install?',
+    a: "We use GAF for TPO roofs. Lone Ranger Roofing installs GAF TPO as either a mechanically attached or a fully adhered system, depending on your building, the roof deck, and your budget.",
+  },
+  {
+    q: 'What is an NDL roof warranty?',
+    a: "NDL stands for No Dollar Limit. On a qualifying GAF commercial roofing system, an NDL guarantee covers the full cost of materials and labor to repair covered leaks and defects, with no maximum dollar cap during the guarantee period. We provide 15 and 20 year NDL letters. Eligibility depends on the roof system, and the manufacturer's terms and exclusions apply.",
+  },
+  {
+    q: 'Does an NDL warranty require annual maintenance?',
+    a: "Yes. GAF, Carlisle, Versico, and other manufacturers require documented annual maintenance to keep an NDL warranty in force. Lone Ranger Roofing produces that documentation for you.",
+  },
 ];
 
 const tpoAdvantages = [
@@ -118,7 +130,7 @@ const whyCards = [
   },
   {
     title: 'Material + Labor Warranty',
-    body: 'We back both the TPO system and the installation. If something fails, we stand behind it.',
+    body: 'We back both the TPO system and the installation, and we provide 15 and 20 year NDL letters.',
     icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`,
   },
   {
@@ -151,7 +163,7 @@ const serviceAreas = {
 
 <MainLayout
   title="TPO Roofing Installation in Temple, Killeen & Central Texas | Lone Ranger Roofing"
-  description="Lone Ranger Roofing installs TPO roofing systems for commercial properties across Temple, Killeen, and Central Texas. Energy-efficient, heat-welded, built for Texas flat roofs. Free commercial estimate."
+  description="GAF TPO roofing for commercial properties in Temple, Killeen, and Central Texas. Mechanically attached and fully adhered systems with 15 and 20 year NDL letters. Free estimate."
   darkHero={true}
 >
 
@@ -166,7 +178,7 @@ const serviceAreas = {
       <div class="absolute inset-0 bg-gradient-to-r from-brand-900 via-brand-900/85 to-brand-900/30"></div>
     </div>
 
-    <div class="relative z-10 container mx-auto px-4 pt-20 pb-28">
+    <div class="relative z-10 container mx-auto px-4 pt-40 pb-20">
       <div class="max-w-2xl">
         <p class="text-gold-400 font-bold text-sm uppercase tracking-widest mb-4">Commercial Roofing &rsaquo; TPO Roofing</p>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
@@ -187,9 +199,9 @@ const serviceAreas = {
         <!-- Trust bar -->
         <div class="flex flex-wrap gap-x-6 gap-y-3 mt-10">
           {[
+            'GAF TPO Systems',
+            '15 & 20 Year NDL Letters',
             'Heat-Welded Seams',
-            'Energy-Efficient White Membrane',
-            'Material + Labor Warranty',
           ].map(t => (
             <div class="flex items-center gap-2 text-gray-300 text-sm">
               <svg class="w-4 h-4 text-gold-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -250,6 +262,60 @@ const serviceAreas = {
           </p>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GAF TPO SYSTEMS ===================== -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="max-w-3xl mb-10">
+        <p class="text-accent-600 font-bold text-sm uppercase tracking-widest mb-3">GAF TPO Systems</p>
+        <h2 class="text-3xl sm:text-4xl font-black text-brand-900 mb-4">
+          Mechanically Attached or Fully Adhered TPO
+        </h2>
+        <p class="text-gray-600 leading-relaxed">
+          We're a GAF, Owens Corning, and CertainTeed roofing partner, and we use GAF for our TPO roofs. We install it two ways. We'll look at your deck, your building, and your budget, then tell you which one makes sense.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-8">
+          <h3 class="font-black text-brand-900 text-xl mb-3">Mechanically Attached</h3>
+          <p class="text-gray-600 leading-relaxed">The membrane is fastened to the roof deck with plates and screws, and the seams are heat-welded over them. It goes down fast and is usually the more budget-friendly choice, especially on large, open roofs.</p>
+        </div>
+        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-8">
+          <h3 class="font-black text-brand-900 text-xl mb-3">Fully Adhered</h3>
+          <p class="text-gray-600 leading-relaxed">The entire membrane is bonded to the surface below with adhesive, and the seams are heat-welded. It gives a smooth finish and holds up well against wind uplift.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NDL WARRANTY ===================== -->
+  <section class="py-20 bg-brand-900 text-white">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-gold-400 font-bold text-sm uppercase tracking-widest mb-3">NDL Roof Warranty</p>
+          <h2 class="text-3xl sm:text-4xl font-black mb-5">
+            No Dollar Limit: 15 &amp; 20 Year NDL Letters
+          </h2>
+          <p class="text-brand-200 leading-relaxed mb-4">
+            NDL stands for No Dollar Limit. A capped warranty stops paying at a set amount or at what the roof originally cost. On a qualifying GAF system, an NDL guarantee covers the full cost of materials and labor to repair covered leaks and defects, with no dollar ceiling during the guarantee period.
+          </p>
+          <p class="text-brand-300 text-sm leading-relaxed">
+            Eligibility depends on the roof system. The manufacturer's terms and exclusions apply.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 text-brand-900">
+          <h3 class="font-black text-xl mb-3">Keeping Your Warranty in Force</h3>
+          <p class="text-gray-600 leading-relaxed mb-5">
+            GAF, Carlisle, Versico, and other manufacturers require documented annual maintenance on NDL roofs. Skip it and you can lose the coverage. <strong class="text-brand-900">We produce the documentation.</strong>
+          </p>
+          <a href="/contact" class="inline-block bg-accent-600 hover:bg-accent-700 text-white font-bold py-3 px-6 rounded-lg text-sm uppercase tracking-wide transition-colors">
+            Ask About NDL Coverage
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -349,9 +415,9 @@ const serviceAreas = {
             { n: '01', title: 'Free Commercial Roof Assessment & Estimate', detail: "We inspect your flat or low-slope roof, assess the existing membrane condition, measure the full surface, and give you a straight recommendation on the right system and scope — before any commitment." },
             { n: '02', title: 'Scope Development — Tear-Off or Over-Roof Determination', detail: "We determine whether the existing membrane can be over-roofed or needs to be removed. If tear-off is required, we account for that in the scope. If you qualify for an over-roof, we'll tell you — it saves time and cost." },
             { n: '03', title: 'Roof Deck Preparation & Insulation Installation', detail: "The deck is inspected and prepared. Any damaged sections are repaired or replaced before installation begins. Insulation is installed to meet energy code and provide the right substrate for the TPO membrane." },
-            { n: '04', title: 'TPO Membrane Installation With Heat-Welded Seams', detail: "The TPO membrane is rolled out and all seams are heat-welded to create a continuous, watertight bond. No adhesives, no glued seams — every connection is mechanically fused." },
+            { n: '04', title: 'TPO Membrane Installation With Heat-Welded Seams', detail: "The TPO membrane is rolled out and all seams are heat-welded to create a continuous, watertight bond. Depending on your building, the membrane is either mechanically attached or fully adhered. Either way, the seams are welded, not glued." },
             { n: '05', title: 'Flashing, Penetration Detailing & Drainage Check', detail: "All penetrations — HVAC equipment, vents, drains, curbs — are flashed and detailed. Drainage is verified so water moves off the roof the way it should." },
-            { n: '06', title: 'Final Inspection, Warranty Documentation & Maintenance Plan', detail: "A final walk-through is completed before we leave. You receive warranty documentation covering both materials and labor, along with recommendations for routine maintenance to maximize the life of the system." },
+            { n: '06', title: 'Final Inspection, Warranty Documentation & Maintenance Plan', detail: "A final walk-through is completed before we leave. You receive warranty documentation covering both materials and labor, plus a maintenance plan. If your roof carries an NDL guarantee, we produce the annual maintenance documentation it requires." },
           ].map((step, i) => (
             <div class="step-item rounded-xl border overflow-hidden transition-all duration-200" data-active={i === 0 ? 'true' : 'false'}>
               <button class="step-item-btn w-full flex items-center gap-4 px-5 py-4 text-left" aria-expanded={i === 0 ? 'true' : 'false'}>

@@ -1,12 +1,13 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import PreFooterCTA from '../../components/PreFooterCTA.astro';
+import NearbyAreasMap from '../../components/NearbyAreasMap.astro';
 
 const city = 'DFW Metroplex';
 const region = 'Dallas-Fort Worth';
 
 const services = [
-  { title: 'Roof Replacement', href: '/residential-roofing/roof-replacement', body: 'Full tear-off and replacement for DFW homes. IKO architectural shingles or metal roofing. Most residential roofs completed in one day.' },
+  { title: 'Roof Replacement', href: '/residential-roofing/roof-replacement', body: 'Full tear-off and replacement for DFW homes. GAF architectural shingles or metal roofing. Most residential roofs completed in one day.' },
   { title: 'Storm Damage Repair', href: '/residential-roofing/storm-damage-repair', body: 'DFW gets significant hail every spring. Lone Ranger Roofing documents all damage and assists with full insurance claims for DFW homeowners.' },
   { title: 'Roof Inspection', href: '/residential-roofing/roof-inspection', body: 'Free roof inspections for DFW homeowners — before buying, after a hail event, or any time you want an honest assessment.' },
   { title: 'Roof Tune Up', href: '/residential-roofing/roof-tune-up', body: 'Proactive maintenance for DFW homes: minor repairs, sealant, debris removal, and gutter check.' },
@@ -15,6 +16,8 @@ const services = [
 ];
 
 const dfwCities = ['Arlington', 'Plano', 'Irving', 'Garland', 'Frisco', 'Denton', 'Richardson', 'McKinney', 'Grapevine', 'Euless', 'Bedford', 'Southlake', 'Carrollton', 'Mesquite'];
+
+const nearbyAreas = ['Flower Mound', 'Prosper', 'Rockwall', 'Burleson', 'Weatherford', 'Waxahachie'];
 
 const faqs = [
   {
@@ -56,7 +59,7 @@ const faqs = [
       <img src="/dallas1.webp" alt={`Roofing contractor in ${region}`} loading="eager" decoding="async" fetchpriority="high" class="w-full h-full object-cover" />
       <div class="absolute inset-0 bg-gradient-to-r from-brand-900 via-brand-900/85 to-brand-900/40"></div>
     </div>
-    <div class="relative z-10 container mx-auto px-4 pt-20 pb-28">
+    <div class="relative z-10 container mx-auto px-4 pt-40 pb-20">
       <div class="max-w-2xl">
         <p class="text-gold-400 font-bold text-sm uppercase tracking-widest mb-4">Service Area — Dallas-Fort Worth</p>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">Roofing in the DFW Metroplex</h1>
@@ -132,7 +135,7 @@ const faqs = [
           </a>
         ))}
       </div>
-      <div class="bg-brand-900 rounded-2xl px-8 py-8 text-center">
+      <div class="bg-brand-900 rounded-2xl px-8 py-8 text-center mb-5">
         <svg class="w-6 h-6 text-gold-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -147,6 +150,7 @@ const faqs = [
           ))}
         </div>
       </div>
+      <NearbyAreasMap city="DFW" areas={nearbyAreas} />
     </div>
   </section>
 

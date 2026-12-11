@@ -1,0 +1,403 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PreFooterCTA from '../components/PreFooterCTA.astro';
+
+const denialReasons = [
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/></svg>`, title: 'Called "Wear and Tear"', body: 'The adjuster decides the damage came from age or maintenance instead of a storm. Dated photos and a close inspection help show what actually happened to your roof.' },
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 01-3.6 9.75m6.633-4.596a18.666 18.666 0 01-2.485 5.33"/></svg>`, title: 'Damage Was Missed', body: 'Hail bruises are hard to see, especially from the ground or on a quick visit. Soft metals, vents, gutters, and flashing often tell more of the story.' },
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`, title: 'Below Your Deductible', body: 'The insurer agrees there is damage but values the repair too low to pay out. An itemized estimate shows what the work really involves.' },
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>`, title: 'Reported Late or Missing Proof', body: 'Policies set deadlines and documentation requirements. Check your policy and your denial letter so you know exactly what the company says is missing.' },
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`, title: 'Cosmetic Damage Only', body: 'The insurer says the damage affects looks, not function, or points to a cosmetic exclusion. Check your policy wording, and get the damage inspected up close.' },
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>`, title: 'No Clear Storm Date', body: 'The company cannot tie the damage to a covered storm. Dated photos and weather records for your address help show when it happened.' },
+];
+
+const steps = [
+  { title: 'Read the denial letter.', body: 'Your insurance company has to tell you in writing why it denied your claim. Get that letter. Everything after this responds to the reason in it.' },
+  { title: 'Get a free roof inspection.', body: 'We get on the roof and photograph what we find. If there is no storm damage, we will tell you that too.' },
+  { title: 'Get it documented.', body: 'You get photos and an itemized repair or replacement estimate you can send to your insurance company as supporting documentation.' },
+  { title: 'Ask for a reinspection.', body: 'You contact your insurer and request a second look. We can be there to point out the damage on the roof and explain what it takes to repair it.' },
+];
+
+const options = [
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`, title: 'Request a Reinspection', body: 'Ask your insurance company to send an adjuster back out, and send your new photos and contractor estimate with the request. This is usually the simplest first move.' },
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>`, title: 'Invoke the Appraisal Clause', body: 'Most homeowner policies include an appraisal process. You and the insurer each hire an appraiser, and the two appraisers choose an umpire. Appraisal settles disagreements about the amount of loss. It generally does not decide whether something is covered, and the result is usually binding.' },
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`, title: 'File a Complaint With TDI', body: 'If you think your claim was unfairly denied, you can file a complaint with the Texas Department of Insurance. The TDI help line is 800-252-3439.' },
+  { icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>`, title: 'Hire a Public Adjuster or Attorney', body: 'A licensed public insurance adjuster or an attorney can represent you and negotiate with your insurance company. A roofing contractor legally cannot do that for you.' },
+];
+
+const terms = [
+  { term: 'Adjuster', def: 'The person who inspects the damage and evaluates your claim. A company adjuster works for your insurer. A public adjuster is licensed to work for you.' },
+  { term: 'Appraisal', def: 'A policy process for resolving a dispute over the dollar amount of a loss, using two appraisers and an umpire.' },
+  { term: 'Reinspection', def: 'A second inspection you request when you disagree with the first one.' },
+  { term: 'Scope of Loss', def: 'The itemized list of damage and the work the insurer agrees it takes to fix it.' },
+  { term: 'Actual Cash Value (ACV)', def: 'What your roof is worth today, after subtracting depreciation for age and wear.' },
+  { term: 'Replacement Cost Value (RCV)', def: 'What it costs to replace your roof with a new one of similar kind and quality.' },
+  { term: 'Depreciation', def: 'The value subtracted for age and wear. On many replacement cost policies, some of it is paid after the work is finished.' },
+  { term: 'Deductible', def: 'Your share of the repair cost. Texas law requires you to pay it, and a contractor cannot waive it.' },
+];
+
+const faqs = [
+  { q: 'Can a denied roof insurance claim be reversed?', a: 'Sometimes. A denial can change when new evidence shows damage that was missed or misjudged. You can request a reinspection, use the appraisal process if the dispute is over the amount of loss, or file a complaint with the Texas Department of Insurance. No one can honestly guarantee the outcome.' },
+  { q: 'What should I do first if my roof claim was denied?', a: 'Get the reason for the denial in writing, then have your roof inspected and photographed. Compare what the inspection finds against the reason the insurer gave.' },
+  { q: 'What is the appraisal process in a home insurance claim?', a: 'Appraisal is a way to resolve a disagreement over how much a loss is worth. You and your insurance company each hire an appraiser, and those two select an umpire. Check your policy for the exact steps and who pays which costs.' },
+  { q: 'Can Lone Ranger Roofing negotiate with my insurance company for me?', a: 'No. Texas law does not allow a roofing contractor to act as a public adjuster on a roof it is working on or may work on. We can inspect the roof, document the damage, give you a written estimate, and explain the repair work to you and your adjuster.' },
+  { q: 'How long do I have to dispute a denied claim in Texas?', a: 'Deadlines depend on your policy and the type of claim, so read your policy and denial letter right away. If you are unsure, ask the Texas Department of Insurance or an attorney.' },
+  { q: 'Do I still have to pay my deductible if the claim is approved?', a: 'Yes. Texas law requires homeowners to pay their deductible. Be wary of any roofer who offers to waive it or cover it for you.' },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
+---
+
+<MainLayout
+  title="Roof Insurance Claim Denied? Claim Reversal Help | Lone Ranger Roofing"
+  description="Roof insurance claim denied in Texas? Learn the insurance claim process, reinspection, and appraisal options, and get a free roof inspection to document your damage."
+  darkHero={true}
+>
+
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="relative min-h-[65vh] flex items-center bg-brand-900 overflow-hidden -mt-28">
+    <div class="absolute inset-0">
+      <img src="/storm-damage.webp" alt="Storm damage on a Texas roof" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-900 via-brand-900/85 to-brand-900/30"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 pt-40 pb-20">
+      <div class="max-w-2xl">
+        <p class="text-gold-400 font-bold text-sm uppercase tracking-widest mb-4">Resources &rsaquo; Insurance Claim Reversal</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+          Roof Claim Denied? It May Not Be the Final Word.
+        </h1>
+        <p class="text-xl text-gray-200 leading-relaxed mb-8">
+          We inspect your roof, document the storm damage, and give you the evidence you need to ask your insurance company for a second look.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#contact-form" class="bg-accent-600 hover:bg-accent-700 text-white font-black px-8 py-4 rounded-lg text-sm uppercase tracking-wide transition-colors text-center shadow-lg">
+            Get a Second Inspection
+          </a>
+          <a href="tel:+12543001413" class="border-2 border-white/50 hover:border-white text-white font-bold px-8 py-4 rounded-lg text-sm uppercase tracking-wide transition-colors text-center hover:bg-white/10">
+            Call (254) 300-1413
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-3 mt-10">
+          {['Free Roof Inspection', 'Photo Documentation', 'Material + Labor Warranty'].map(t => (
+            <div class="flex items-center gap-2 text-gray-300 text-sm">
+              <svg class="w-4 h-4 text-gold-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              {t}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECOND LOOK ===================== -->
+  <section class="py-20 bg-white overflow-hidden">
+    <div class="container mx-auto px-4">
+      <div class="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+        <div>
+          <p class="text-accent-600 font-bold text-sm uppercase tracking-widest mb-3">Denied Claim Help</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-900 mb-6">
+            A Denial Letter Is One Opinion. Get Another Set of Eyes on Your Roof.
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            When you file a claim, your insurance company sends an adjuster to assess the damage. That adjuster works for the insurance company. They can miss things, and you're allowed to ask questions.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            Lone Ranger Roofing inspects the roof, photographs what we find, and gives you an itemized estimate you can send in when you ask for a reinspection. If there's no storm damage, we'll tell you that too.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              { stat: 'Free', label: 'Roof Inspection' },
+              { stat: 'Photos', label: 'Of the Damage' },
+              { stat: 'Itemized', label: 'Written Estimate' },
+            ].map(item => (
+              <div class="text-center border-t-2 border-accent-600 pt-4">
+                <p class="text-brand-900 font-black text-xl leading-none mb-1">{item.stat}</p>
+                <p class="text-gray-500 text-xs leading-snug">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="relative">
+          <img src="/home-storm-damage-repair.webp" alt="Roof inspection after a denied insurance claim" class="w-full h-[480px] object-cover rounded-2xl shadow-xl" />
+          <div class="absolute bottom-6 right-6 bg-brand-900 text-white rounded-xl p-5 max-w-[220px] shadow-xl border border-white/10">
+            <p class="text-gold-400 font-bold text-xs uppercase tracking-widest mb-3">What To Gather</p>
+            <ul class="space-y-1.5">
+              {['Your denial letter', 'Your insurance policy', 'The claim number', 'Date of the storm', 'Any photos you took'].map(item => (
+                <li class="flex items-start gap-2 text-brand-200 text-xs leading-snug">
+                  <svg class="w-3 h-3 text-accent-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="relative py-24 bg-brand-900 text-white overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/home-gallery1.webp" alt="Lone Ranger Roofing crew at work" class="w-full h-full object-cover opacity-15" />
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-900/95 via-brand-900/80 to-brand-900/95"></div>
+    </div>
+    <div class="relative z-10 container mx-auto px-4 max-w-6xl">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <p class="text-gold-400 font-bold text-sm uppercase tracking-widest mb-3">How It Works</p>
+          <h2 class="text-3xl sm:text-4xl font-black mb-6">What to Do After a Denied Roof Claim</h2>
+          <p class="text-brand-200 leading-relaxed">
+            Here's how we help you go back to your insurance company with better information.
+          </p>
+        </div>
+        <div class="space-y-2" id="steps-list">
+          {steps.map((step, i) => (
+            <div class="step-item rounded-xl border overflow-hidden transition-all duration-200" data-active={i === 0 ? 'true' : 'false'}>
+              <button class="step-item-btn w-full flex items-center gap-4 px-5 py-4 text-left" aria-expanded={i === 0 ? 'true' : 'false'}>
+                <div class="step-circle w-9 h-9 rounded-full flex-shrink-0 flex items-center justify-center font-black text-xs transition-colors">
+                  {String(i + 1).padStart(2, '0')}
+                </div>
+                <span class="step-label font-bold text-sm flex-1 transition-colors">{step.title}</span>
+                <svg class="step-arrow w-4 h-4 flex-shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+              <div class={`step-item-body px-5 pb-4 ${i === 0 ? '' : 'hidden'}`}>
+                <p class="text-brand-200 text-sm leading-relaxed pl-[52px]">{step.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY STRIP ===================== -->
+  <div class="grid grid-cols-3 md:grid-cols-6 h-48">
+    {['/storm-damage9.webp', '/storm-damage3.webp', '/storm-damage7.webp', '/storm-damage6.webp', '/storm-damage5.webp', '/storm-damage10.webp'].map((src, i) => (
+      <div class="relative overflow-hidden group">
+        <img src={src} alt={`Storm damaged roof ${i + 1}`} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-brand-900/30 group-hover:bg-brand-900/0 transition-colors duration-300"></div>
+      </div>
+    ))}
+  </div>
+
+  <!-- ===================== WHY CLAIMS GET DENIED ===================== -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="flex flex-col lg:flex-row gap-10 items-center mb-14">
+        <div class="lg:w-1/2">
+          <p class="text-accent-600 font-bold text-sm uppercase tracking-widest mb-3">Claim Denials</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-900 mb-4">Why Roof Insurance Claims Get Denied</h2>
+          <p class="text-gray-600 leading-relaxed">Most denials come down to a handful of reasons. Find yours in the letter, then answer it with evidence.</p>
+        </div>
+        <div class="lg:w-1/2 grid grid-cols-2 gap-3">
+          <img src="/home-repair.webp" alt="Roof damage inspection" loading="lazy" decoding="async" class="w-full h-40 object-cover rounded-xl shadow-md" />
+          <img src="/storm-damage11.webp" alt="Storm damage on a roof" loading="lazy" decoding="async" class="w-full h-40 object-cover rounded-xl shadow-md mt-6" />
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {denialReasons.map(item => (
+          <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 flex flex-col gap-4">
+            <div class="w-11 h-11 rounded-xl bg-accent-600/10 text-accent-600 flex items-center justify-center" set:html={item.icon} />
+            <h3 class="font-black text-brand-900 text-lg">{item.title}</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APPRAISAL ===================== -->
+  <section class="relative py-24 bg-white overflow-hidden">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="relative">
+          <img src="/storm-damage2.webp" alt="Storm damaged roof in Texas" class="w-full h-[500px] object-cover rounded-2xl shadow-xl" />
+          <div class="absolute top-6 right-6 bg-brand-900 text-white rounded-xl p-5 max-w-[200px] shadow-xl border border-white/10">
+            <p class="font-black text-sm leading-tight">Check your policy for deadlines</p>
+          </div>
+        </div>
+        <div>
+          <p class="text-accent-600 font-bold text-sm uppercase tracking-widest mb-3">The Appraisal Process</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-900 mb-6">When You and Your Insurer Disagree on the Amount</h2>
+          <p class="text-gray-600 leading-relaxed mb-5">
+            Most homeowner policies include an appraisal clause. You and the insurance company each hire an appraiser, and those two appraisers choose an umpire to settle what they can't agree on.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-5">
+            Appraisal is about the dollar amount of the loss. It generally does not decide whether something is covered, and the result is usually binding, so read your policy before you invoke it.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            Before you go that far, a documented inspection and a request for reinspection is usually the simplest first move.
+          </p>
+          <a href="#contact-form" class="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-black px-7 py-3.5 rounded-lg text-sm uppercase tracking-wide transition-colors">
+            Schedule Free Inspection
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OPTIONS ===================== -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="flex flex-col lg:flex-row gap-10 items-center mb-14">
+        <div class="lg:w-1/2">
+          <p class="text-accent-600 font-bold text-sm uppercase tracking-widest mb-3">The Insurance Process</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-900 mb-4">Your Options After a Claim Denial</h2>
+          <p class="text-gray-600 leading-relaxed">A denial letter isn't the end of the insurance claim process. Texas homeowners have several ways to challenge it.</p>
+        </div>
+        <div class="lg:w-1/2 grid grid-cols-2 gap-3">
+          <img src="/storm-damage4.webp" alt="Completed storm repair" loading="lazy" decoding="async" class="w-full h-40 object-cover rounded-xl shadow-md" />
+          <img src="/storm-damage8.webp" alt="Central Texas roofing crew" loading="lazy" decoding="async" class="w-full h-40 object-cover rounded-xl shadow-md mt-6" />
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        {options.map(item => (
+          <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 flex flex-col gap-4">
+            <div class="w-11 h-11 rounded-xl bg-accent-600/10 text-accent-600 flex items-center justify-center" set:html={item.icon} />
+            <h3 class="font-black text-brand-900 text-lg">{item.title}</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KEY TERMS ===================== -->
+  <section class="py-20 bg-white border-t border-gray-100">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <img src="/home-roof-replacement.webp" alt="Roof replacement by Lone Ranger Roofing" loading="lazy" decoding="async" class="w-full h-[560px] object-cover rounded-2xl shadow-xl order-2 lg:order-1" />
+        <div class="order-1 lg:order-2">
+          <p class="text-accent-600 font-bold text-sm uppercase tracking-widest mb-3">Plain English</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-900 mb-8">Insurance Claim Terms Homeowners Should Know</h2>
+          <dl class="grid sm:grid-cols-2 gap-x-6 gap-y-5">
+            {terms.map(t => (
+              <div class="border-t-2 border-accent-600 pt-3">
+                <dt class="font-black text-brand-900 text-sm mb-1">{t.term}</dt>
+                <dd class="text-gray-600 text-xs leading-relaxed">{t.def}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <div class="text-center mb-12">
+        <p class="text-accent-600 font-bold text-sm uppercase tracking-widest mb-3">Common Questions</p>
+        <h2 class="text-3xl sm:text-4xl font-black text-brand-900">Denied Roof Insurance Claim FAQs</h2>
+      </div>
+      <div class="space-y-3" id="faq-list">
+        {faqs.map((faq, i) => (
+          <div class="bg-white rounded-xl border border-gray-200 overflow-hidden faq-item">
+            <button class="w-full text-left px-6 py-5 flex justify-between items-center gap-4 faq-trigger" aria-expanded="false" data-index={i}>
+              <span class="font-bold text-brand-900 text-sm leading-snug">{faq.q}</span>
+              <svg class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform faq-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5">
+              <p class="text-gray-600 text-sm leading-relaxed">{faq.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="text-gray-500 text-xs leading-relaxed mt-10 text-center">
+        Lone Ranger Roofing is a roofing contractor, not a public insurance adjuster or law firm. We do not negotiate or adjust insurance claims, interpret policies, or guarantee that any claim will be approved. This page is general information. Check your policy, and contact the Texas Department of Insurance, a licensed public adjuster, or an attorney about your specific claim.
+      </p>
+    </div>
+  </section>
+
+  <div id="contact-form" class="scroll-mt-24">
+    <PreFooterCTA
+      overline="CLAIM DENIED?"
+      title="Get a Second Look at Your Roof"
+      blurb="Tell us what happened and what your insurance company said. We'll inspect your roof for free, show you what we find, and give you a straight answer."
+      leadSource="Insurance Claim Reversal"
+      submitLabel="Request a Free Inspection"
+      showPhone={true}
+    />
+  </div>
+
+</MainLayout>
+
+<script>
+  const GOLD   = '#ECC765';
+  const NAVY   = '#111140';
+  const BLUE   = '#AAB0D9'; // brand-200
+
+  function applyStepState(item: Element, active: boolean) {
+    const circle = item.querySelector('.step-circle') as HTMLElement | null;
+    const label  = item.querySelector('.step-label')  as HTMLElement | null;
+    const arrow  = item.querySelector('.step-arrow')  as HTMLElement | null;
+    const body   = item.querySelector('.step-item-body');
+
+    (item as HTMLElement).style.borderColor     = active ? GOLD                    : 'rgba(255,255,255,0.15)';
+    (item as HTMLElement).style.backgroundColor = active ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)';
+    if (circle) { circle.style.backgroundColor = active ? GOLD                    : 'rgba(255,255,255,0.15)';
+                  circle.style.color           = active ? NAVY                    : '#ffffff'; }
+    if (label)  { label.style.color            = active ? '#ffffff'               : BLUE; }
+    if (arrow)  { arrow.style.color            = active ? GOLD                    : 'rgba(255,255,255,0.4)';
+                  arrow.style.transform        = active ? 'rotate(180deg)'        : 'rotate(0deg)'; }
+    body?.classList.toggle('hidden', !active);
+  }
+
+  // Set initial state
+  document.querySelectorAll<HTMLElement>('.step-item').forEach((item, i) => {
+    applyStepState(item, i === 0);
+  });
+
+  document.querySelectorAll('.step-item-btn').forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.step-item').forEach((item, i) => {
+        const isTarget = i === idx;
+        applyStepState(item, isTarget);
+        item.setAttribute('data-active', isTarget ? 'true' : 'false');
+        item.querySelector('.step-item-btn')?.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+      });
+    });
+  });
+
+  document.querySelectorAll('.faq-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const answer = item?.querySelector('.faq-answer');
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.querySelector('.faq-answer')?.classList.add('hidden');
+        el.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        el.querySelector('.faq-icon')?.classList.remove('rotate-180');
+      });
+      if (!isOpen) {
+        answer?.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        icon?.classList.add('rotate-180');
+      }
+    });
+  });
+</script>

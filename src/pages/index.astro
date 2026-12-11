@@ -517,11 +517,13 @@ const areas = [
             { city: 'Moody',                state: 'TX', href: '/service-areas/moody',                img: '/home-gallery2.webp' },
             { city: 'Troy',                 state: 'TX', href: '/service-areas/troy',                 img: '/home-gallery3.webp' },
             { city: 'San Antonio',          state: 'TX', href: '/service-areas/san-antonio',          img: '/home-gallery4.webp' },
+            { city: 'Austin',               state: 'TX', href: '/service-areas/austin',               img: '/austin1.webp', pos: 'object-[center_25%]' },
+            { city: 'Houston',              state: 'TX', href: '/service-areas/houston',              img: '/houston1.webp', pos: 'object-[center_25%]' },
           ].map(a => (
             <a href={a.href}
                class="group relative rounded-2xl overflow-hidden h-44 shadow-md flex-shrink-0 block">
               <img loading="lazy" decoding="async" src={a.img} alt={`Roofing in ${a.city}, TX`}
-                   class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+                   class={`absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${a.pos ?? ''}`}/>
               <div class="absolute inset-0 bg-gradient-to-r from-brand-900/90 via-brand-900/50 to-transparent group-hover:from-accent-700/90 group-hover:via-accent-700/50 transition-all duration-300"></div>
               <div class="absolute inset-0 flex flex-col justify-center p-6">
                 <p class="font-display text-2xl text-white leading-none">{a.city}</p>

@@ -128,6 +128,19 @@ const projects = [
   },
   // ── DFW ─────────────────────────────────────────────────────
   {
+    id: 23,
+    city: 'Dallas-Fort Worth',
+    region: 'DFW',
+    type: 'Commercial TPO Roofing',
+    description: "New TPO roof on a commercial building under construction in DFW. A white, reflective membrane built for flat roofs and Texas summers. If you manage or build commercial property, call us for a free estimate.",
+    photos: [
+      '/commercial-tpo-roof-dfw-1.webp',
+      '/commercial-tpo-roof-dfw-2.webp',
+      '/commercial-tpo-roof-dfw-3.webp',
+      '/commercial-tpo-roof-dfw-4.webp',
+    ],
+  },
+  {
     id: 12,
     city: 'Frisco',
     region: 'DFW',
@@ -358,6 +371,27 @@ const projects = [
                     />
                   </button>
                 </div>
+              </div>
+            )}
+
+            <!-- Photo layout: 4 photos in a 2x2 grid -->
+            {project.photos.length === 4 && (
+              <div class="grid grid-cols-2 grid-rows-2 gap-0.5 h-56">
+                {project.photos.map((photo, i) => (
+                  <button
+                    class="lightbox-trigger overflow-hidden min-h-0"
+                    data-project={project.id}
+                    data-index={i}
+                    aria-label={`View photo ${i + 1} of ${project.city} project`}
+                  >
+                    <img
+                      src={photo}
+                      alt={`${project.type} in ${project.city}, TX — photo ${i + 1}`}
+                      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
               </div>
             )}
 

@@ -10,25 +10,12 @@ const services = [
   { label: 'Solar',                    href: '/residential-roofing/solar' },
 ];
 
-const areas = [
-  { label: 'Killeen, TX',             href: '/service-areas/killeen' },
-  { label: 'Belton, TX',              href: '/service-areas/belton' },
-  { label: 'Temple, TX',              href: '/service-areas/temple' },
-  { label: 'Salado, TX',              href: '/service-areas/salado' },
-  { label: 'Georgetown, TX',          href: '/service-areas/georgetown' },
-  { label: 'Burnet, TX',              href: '/service-areas/burnet' },
-  { label: 'DFW, TX',                 href: '/service-areas/dfw' },
-  { label: 'Copperas Cove, TX',       href: '/service-areas/copperas-cove' },
-  { label: 'Harker Heights, TX',      href: '/service-areas/harker-heights' },
-  { label: 'Nolanville, TX',          href: '/service-areas/nolanville' },
-  { label: 'Waco, TX',                href: '/service-areas/waco' },
-  { label: 'Gatesville, TX',          href: '/service-areas/gatesville' },
-  { label: 'Little River Academy, TX',href: '/service-areas/little-river-academy' },
-  { label: 'Moody, TX',               href: '/service-areas/moody' },
-  { label: 'Troy, TX',                href: '/service-areas/troy' },
-  { label: 'San Antonio, TX',         href: '/service-areas/san-antonio' },
-  { label: 'Austin, TX',              href: '/service-areas/austin' },
-  { label: 'Houston, TX',             href: '/service-areas/houston' },
+const resources = [
+  { label: 'Gallery',                   href: '/gallery' },
+  { label: 'Roof-A-Vet',                href: '/roof-a-vet' },
+  { label: 'Blog',                      href: '/blog' },
+  { label: 'Insurance Claim Reversal',  href: '/insurance-claim-reversal' },
+  { label: 'Indian Roofing Consortium', href: '/indian-roofing-consortium' },
 ];
 ---
 
@@ -83,14 +70,14 @@ const areas = [
         </ul>
       </div>
 
-      <!-- Service areas column -->
+      <!-- Resources column -->
       <div>
-        <h3 class="font-bold text-white uppercase tracking-widest text-xs mb-4 text-gold-400">Service Areas</h3>
+        <h3 class="font-bold text-white uppercase tracking-widest text-xs mb-4 text-gold-400">Resources</h3>
         <ul class="space-y-2">
-          {areas.map(a => (
+          {resources.map(r => (
             <li>
-              <a href={a.href} class="text-brand-200 hover:text-white text-sm transition-colors">
-                {a.label}
+              <a href={r.href} class="text-brand-200 hover:text-white text-sm transition-colors">
+                {r.label}
               </a>
             </li>
           ))}

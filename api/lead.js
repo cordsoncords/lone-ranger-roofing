@@ -16,7 +16,7 @@ const PHONE_BLOCKLIST = [
 ];
 // ============================================================
 
-const FORMSPREE_URL = 'https://formspree.io/f/mlgyrabo';
+const FORM_URL = 'https://form-handler.people-memory-server.workers.dev/f/lone-ranger-roofing';
 
 export function normalizePhone(raw) {
   let digits = String(raw || '').replace(/\D/g, '');
@@ -55,7 +55,7 @@ export default async function handler(req, res) {
 
   if (isBlockedSubmission(fields)) {
     // Same shape/status a real submission gets — this request is
-    // silently dropped instead of forwarded to Formspree.
+    // silently dropped instead of forwarded to the form handler.
     return res.status(200).json({ ok: true });
   }
 
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
   const smsConsent = [true, 'true', 'on'].includes(fields.sms_consent);
 
   try {
-    const formspreeRes = await fetch(FORMSPREE_URL, {
+    const formRes = await fetch(FORM_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -73,12 +73,12 @@ export default async function handler(req, res) {
       body: JSON.stringify({ ...fields, sms_consent: smsConsent }),
     });
 
-    const contentType = formspreeRes.headers.get('content-type') || '';
+    const contentType = formRes.headers.get('content-type') || '';
     const body = contentType.includes('application/json')
-      ? await formspreeRes.json()
-      : { ok: formspreeRes.ok };
+      ? await formRes.json()
+      : { ok: formRes.ok };
 
-    return res.status(formspreeRes.status).json(body);
+    return res.status(formRes.status).json(body);
   } catch (err) {
     return res.status(502).json({ ok: false, error: 'Unable to reach form service' });
   }

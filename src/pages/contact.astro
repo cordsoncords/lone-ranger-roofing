@@ -111,7 +111,7 @@ const labelClass = "block text-xs font-bold uppercase tracking-wider text-gray-5
 
         <!-- Right: contact form -->
         <div class="lg:mt-4">
-          <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
+          <div id="contact-form-card" class="scroll-mt-24 bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
             <p class="text-accent-600 font-bold text-sm uppercase tracking-widest mb-2">Free Estimate</p>
             <h3 class="text-2xl font-black text-brand-900 mb-6">Send Us a Message</h3>
             <form
@@ -236,6 +236,19 @@ const labelClass = "block text-xs font-bold uppercase tracking-wider text-gray-5
     const roundupCode = (params.get('roundup_code') || '').trim();
     if (/^[A-Za-z0-9_-]{3,32}$/.test(roundupCode) && messageField && !messageField.value) {
       messageField.value = `Roundup code: ${roundupCode}`;
+    }
+    // Keep the Roundup code: CTA buttons that link to /contact scroll to the form instead of reloading
+    const formCard = document.getElementById('contact-form-card');
+    const scrollToForm = (smooth: boolean) => formCard?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    document.querySelectorAll('a[href="/contact"], a[href="/contact/"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToForm(true);
+      });
+    });
+    // Link has a valid Roundup code: open already scrolled to the form
+    if (/^[A-Za-z0-9_-]{3,32}$/.test(roundupCode)) {
+      requestAnimationFrame(() => scrollToForm(false));
     }
     const roundupServices: Record<string, string> = {
       inspection: 'Roof Inspection',
